@@ -11,12 +11,12 @@ public function test_customer_can_request_sanctum_token(): void
 User::create([
 'name' => 'Pelanggan API',
 'email' => 'customer@example.com',
-'password' => 'password123',
+'password' => 'pelanggan123', // Ensure this password is hashed in a real application
 'role' => 'customer',
 ]);
 $response = $this->postJson('/api/v1/auth/login', [
 'email' => 'customer@example.com',
-'password' => 'password123',
+'password' => 'pelanggan123',
 'device_name' => 'Postman',
 ]);
 $response->assertOk()
